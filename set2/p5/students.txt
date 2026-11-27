@@ -1,0 +1,5 @@
+2026-001,Juan Dela Cruz,BSIT-C,92.00
+2026-002,Maria Santos,BSIT-C,87.00
+2026-003,Gehlee Dangca,BSIT-C,98.00
+2026-004,Jeo Ong,BSIT-C,98.00
+2026-005,Bela Arcal,BSIT-C,93.00
