@@ -44,6 +44,22 @@ def search(items, target):
     return search(items[1:], target)
 
 
+# Accept and validate integer input.
+def get_number(prompt, minimum, maximum):
+    while True:
+        try:
+            number = int(input(prompt))
+
+            if minimum <= number <= maximum:
+                return number
+
+            print(f"Please enter a number from {minimum} to {maximum}.")
+
+        except ValueError:
+            print("Invalid input. Please enter a whole number.")
+
+
+# Display the main menu and run the selected function.
 def main():
     print("========================================")
     print("           RECURSION TOOLKIT")
@@ -53,15 +69,75 @@ def main():
     print("Activity: P6")
     print("========================================")
 
-    print("Factorial of 5:", factorial(5))
-    print("Fibonacci of 6:", fibonacci(6))
-    print("Sum of numbers from 1 to 5:", sum_numbers(5))
+    while True:
+        print("\n============= MAIN MENU =============")
+        print("1. Factorial")
+        print("2. Fibonacci")
+        print("3. Sum of Numbers")
+        print("4. Recursive Search")
+        print("5. Exit")
+        print("=====================================")
 
-    items = [10, 20, 30, 40, 50]
+        choice = input("Enter your choice: ").strip()
 
-    print("List:", items)
-    print("Search for 30:", search(items, 30))
-    print("Search for 100:", search(items, 100))
+        if choice == "1":
+            print("\n===== FACTORIAL =====")
+
+            n = get_number("Enter a number (0-100): ", 0, 100)
+
+            print(f"Factorial of {n}: {factorial(n)}")
+
+        elif choice == "2":
+            print("\n===== FIBONACCI =====")
+
+            n = get_number("Enter a number (1-30): ", 1, 30)
+
+            sequence = [fibonacci(i) for i in range(n)]
+
+            print(f"Fibonacci number F({n}): {fibonacci(n)}")
+            print(f"First {n} terms: {sequence}")
+
+        elif choice == "3":
+            print("\n===== SUM OF NUMBERS =====")
+
+            n = get_number("Enter a number (1-500): ", 1, 500)
+
+            print(f"Sum of numbers from 1 to {n}: {sum_numbers(n)}")
+
+        elif choice == "4":
+            print("\n===== RECURSIVE SEARCH =====")
+
+            try:
+                items = list(map(int, input(
+                    "Enter numbers separated by spaces: "
+                ).split()))
+
+                if not items or len(items) > 500:
+                    print("Please enter 1 to 500 numbers.")
+                    continue
+
+                target = int(input("Enter the number to search: "))
+
+                result = search(items, target)
+
+                print("List:", items)
+                print("Target:", target)
+                print("Search result:", result)
+
+                if result:
+                    print("The number was found in the list.")
+                else:
+                    print("The number was not found in the list.")
+
+            except ValueError:
+                print("Invalid input. Please enter whole numbers only.")
+
+        elif choice == "5":
+            print("Thank you for using the Recursion Toolkit!")
+            break
+
+        else:
+            print("Invalid choice. Please try again.")
 
 
 if __name__ == "__main__":
