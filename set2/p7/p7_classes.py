@@ -26,6 +26,16 @@ class Student:
         print("Invalid grade. Grade must be from 0 to 100.")
         return False
 
+    # Update student information.
+    def update_info(self, name, grade):
+        if self.set_grade(grade):
+            self.name = name
+            print("Student information successfully updated!")
+            return True
+
+        print("Student information was not changed.")
+        return False
+
     # Display student information.
     def display_info(self):
         print(f"Student ID: {self.student_id}")
@@ -64,6 +74,7 @@ class Section:
             student.display_info()
 
 
+# Main program.
 def main():
     print("========================================")
     print("       STUDENT MANAGEMENT SYSTEM")
@@ -82,13 +93,37 @@ def main():
     student2 = Student("2026-002", "Maria Santos", 87)
     student3 = Student("2026-003", "Angela Reyes", 98)
 
-    # Add the student objects to the section.
+    # Add students to the section.
     section.add_student(student1)
     section.add_student(student2)
     section.add_student(student3)
 
-    # Display all student objects.
+    # Display original student records.
+    print("\n===== ORIGINAL STUDENT RECORDS =====")
     section.display_students()
+
+    # Update one student's information.
+    print("\n===== UPDATING STUDENT INFORMATION =====")
+    print(f"Student ID: {student2.student_id}")
+    print(f"Previous Grade: {student2.get_grade():.2f}")
+
+    student2.update_info("Maria Santos", 95)
+
+    print(f"Updated Grade: {student2.get_grade():.2f}")
+
+    # Demonstrate private attribute validation.
+    print("\n===== INVALID GRADE TEST =====")
+    print("Attempting to change the grade to 105...")
+
+    student2.set_grade(105)
+
+    print(f"Grade remains: {student2.get_grade():.2f}")
+
+    # Display all students after updating.
+    print("\n===== FINAL STUDENT RECORDS =====")
+    section.display_students()
+
+    print("Program completed successfully!")
 
 
 if __name__ == "__main__":
