@@ -45,6 +45,7 @@ class Teacher(Person):
         print(f"Subject: {self.subject}")
 
 
+# Main program.
 def main():
     print("========================================")
     print("      INHERITANCE AND POLYMORPHISM")
@@ -54,16 +55,34 @@ def main():
     print("Activity: P8")
     print("========================================")
 
-    # Create student and teacher objects.
-    student = Student("Juan Dela Cruz", 21, "BSIT", "IV-C")
+    # Create objects from different classes.
+    student1 = Student("Juan Dela Cruz", 21, "BSIT", "IV-C")
+    student2 = Student("Maria Santos", 22, "BSIT", "IV-C")
     teacher = Teacher("Alex Reyes", 35, "Python Programming")
 
-    print("\n===== STUDENT INTRODUCTION =====")
-    student.introduce()
+    # Store different objects in one list.
+    people = [student1, student2, teacher]
 
-    print("\n===== TEACHER INTRODUCTION =====")
-    teacher.introduce()
+    # Demonstrate polymorphism using the same method.
+    print("\n===== POLYMORPHISM DEMONSTRATION =====")
+
+    for person in people:
+        person.introduce()
+        print("-" * 40)
+
+    print("Program completed successfully!")
 
 
 if __name__ == "__main__":
     main()
+
+
+# Explanation:
+# Inheritance is demonstrated when the Student and Teacher classes
+# inherit the name and age attributes from the Person class.
+# Both child classes use super().__init__() to initialize these
+# common attributes without repeating the same code.
+# Polymorphism is demonstrated when different objects are placed
+# in one list and the same introduce() method is called in a loop.
+# Even though the method name is the same, each object produces
+# a different output depending on its class.
